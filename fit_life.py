@@ -16,13 +16,13 @@ user_height = float(input("Введите ваш рост (в метрах, на
 bmi = user_weight / (user_height ** 2)
 
 
-# Подсчет воды: вес * 30 мл
-water_needed = user_weight * 30
+# Подсчет воды: вес * 30 мл, переводим в литры
+water_needed = user_weight * 30 / 1000
 
 
 # 4. Вывод читаемого и понятного результата
 print(f"Привет, {user_name}!")
 print(f"Ваш возраст: {user_age}")
 print(f"Ваш ИМТ: {round(bmi, 1)}")
-print(f"Норма воды: {water_needed} мл")
+print(f"Норма воды: {water_needed} л")
 print("Расчет окончен. Будьте здоровы!")
