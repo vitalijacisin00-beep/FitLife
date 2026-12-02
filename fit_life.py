@@ -7,35 +7,33 @@ ML_TO_LITER = 1000            # Миллилитров в одном литре
 BMI_DECIMAL_PLACES = 1        # Точность округления ИМТ
 
 
-def get_int(prompt: str) -> int:
-    """Запрашивает целое число у пользователя с обработкой ошибок."""
-    while True:
-        try:
-            return int(input(prompt))
-        except ValueError:
-            print("Ошибка: нужно ввести целое число.")
+def get_int(value: str) -> int:
+    """Преобразует строку в целое число с обработкой ошибок."""
+    try:
+        return int(value)
+    except ValueError:
+        print("Ошибка: нужно ввести целое число.")
+        raise
 
 
-def get_float(prompt: str) -> float:
-    """Запрашивает число с плавающей точкой у пользователя
-    с обработкой ошибок.
-    """
-    while True:
-        try:
-            return float(input(prompt))
-        except ValueError:
-            print("Ошибка: нужно ввести число.")
+def get_float(value: str) -> float:
+    """Преобразует строку в число с плавающей точкой с обработкой ошибок."""
+    try:
+        return float(value)
+    except ValueError:
+        print("Ошибка: нужно ввести число.")
+        raise
 
 
 # 1. Знакомство с пользователем, необходимо ввести имя и возраст
 user_name = input("Введите ваше имя: ")
-user_age = get_int("Введите ваш возраст: ")
+user_age = get_int(input("Введите ваш возраст: "))
 
 
 # 2. Сбор данных о пользователе,
 # обратить внимание на рост (через точку)
-user_weight = get_float("Введите ваш вес (в кг): ")
-user_height = get_float("Введите ваш рост (в метрах, например 1.75): ")
+user_weight = get_float(input("Введите ваш вес (в кг): "))
+user_height = get_float(input("Введите ваш рост (в метрах, например 1.75): "))
 
 
 # 3. Логика расчетов (Функции как "черный ящик": используем арифметику)
