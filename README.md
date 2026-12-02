@@ -17,7 +17,7 @@
 1. **Клонируйте репозиторий:**
 
    ```bash
-   git clone https://github.com/yandex-praktikum/fitlife.git
+   git clone git@github.com:vitalijacisin00-beep/FitLife.git
    cd fitlife
    ```
 
